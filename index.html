@@ -1,61 +1,108 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bing Mobile Automation Engine</title>
-  <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
-    .card { background-color: #1e293b; padding: 25px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); border: 1px solid #334155; }
-    h2 { margin-top: 0; color: #38bdf8; font-size: 1.3rem; text-align: center; }
-    .badge { display: inline-block; padding: 4px 10px; background: #0284c7; color: white; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; }
-    .toggle-group { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 12px 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #1e293b; }
-    .toggle-label { font-size: 0.9rem; font-weight: 500; }
-    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #475569; transition: .3s; border-radius: 24px; }
-    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-    input:checked + .slider { background-color: #38bdf8; }
-    input:checked + .slider:before { transform: translateX(20px); }
-    .status-box { background: #0f172a; border-radius: 10px; padding: 12px; margin: 15px 0; font-size: 0.85rem; border-left: 4px solid #38bdf8; line-height: 1.5; word-break: break-word; }
-    button { width: 100%; padding: 14px; border: none; border-radius: 10px; background-color: #0284c7; color: white; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
-    button:hover { background-color: #0369a1; }
-    button:disabled { background-color: #475569; cursor: not-allowed; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title>BING ELITE - MULTI CLONE ENGINE</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="data.js"></script>
+    <style>
+        :root { 
+            --accent: #0084ff; 
+            --header-bg: linear-gradient(180deg, rgba(0, 132, 255, 0.15) 0%, #000000 100%);
+            --bg: #000; 
+            --panel: #0D0D0D; 
+            --border: #222; 
+            --text: #FFF; 
+            --subtext: #666; 
+            --danger: #E74C3C; 
+            --grid-bg: #000; 
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; border-radius: 0 !important; transition: 0.2s; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        #eliteNotify { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150%); width: 90%; max-width: 340px; background: var(--panel); border: 2px solid var(--accent); padding: 15px; z-index: 10002; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); visibility: hidden; transition: 0.4s; }
+        #eliteNotify.show { transform: translateX(-50%) translateY(0); visibility: visible; }
+        #eliteNotify.error { border-color: var(--danger); }
+        .nt-icon { font-family: 'JetBrains Mono'; font-weight: 800; color: var(--accent); }
+        .nt-msg { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .app-frame { max-width: 400px; margin: 0 auto; width: 100%; height: 100%; display: flex; flex-direction: column; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+        .header { padding: 25px 20px 15px 20px; border-bottom: 2px solid var(--accent); background: var(--header-bg); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        h1 { margin: 0; font-size: 20px; letter-spacing: 5px; font-weight: 800; text-transform: uppercase; }
+        .sub-h { font-size: 9px; color: var(--accent); letter-spacing: 2px; margin-top: 5px; font-weight: 600; text-transform: uppercase; }
+        .content { padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .card { background: var(--panel); border: 1px solid var(--border); padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .active-card { border-color: var(--accent); }
+        .card-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .card-n { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+        .grid-item { background: var(--grid-bg); padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .grid-full { grid-column: span 2; }
+        .label { font-size: 8px; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+        input[type="number"] { background: transparent; border: none; color: var(--text); width: 100%; font-family: 'JetBrains Mono'; font-size: 18px; font-weight: 700; outline: none; }
+        .status-info { font-size: 10px; color: var(--subtext); font-weight: 600; text-transform: uppercase; min-height: 14px; }
+        .counter-box { display: flex; align-items: baseline; gap: 8px; justify-content: center; margin: 5px 0; }
+        .val-now { font-family: 'JetBrains Mono'; font-size: 42px; font-weight: 700; line-height: 1; }
+        .val-max { font-size: 16px; color: var(--subtext); font-family: 'JetBrains Mono'; font-weight: 700; }
+        .track { width: 100%; height: 3px; background: var(--border); margin-top: 5px; }
+        .fill { width: 0%; height: 100%; background: var(--accent); transition: 1s; }
+        #logContainer { font-family: 'JetBrains Mono'; font-size: 8px; height: 100px; overflow-y: auto; background: var(--bg); color: var(--subtext); padding: 8px; border: 1px solid var(--border); line-height: 1.4; scroll-behavior: smooth; }
+        .log-entry { margin-bottom: 2px; }
+        .log-time { color: var(--accent); margin-right: 5px; font-weight: 700; }
+        #finalNote { display: none; font-size: 11px; color: var(--accent); text-align: center; padding: 12px; font-weight: 800; border: 1px solid var(--accent); background: var(--panel); letter-spacing: 2px; }
+        .dock { padding: 20px; background: var(--bg); border-top: 1px solid var(--border); flex-shrink: 0; }
+        .btn { width: 100%; padding: 20px; border: 2px solid var(--accent); background: transparent; color: var(--accent); font-family: 'Inter'; font-size: 12px; font-weight: 800; letter-spacing: 3px; cursor: pointer; text-transform: uppercase; }
+        .btn-exe { background: var(--accent); color: #000; border: none; }
+        .btn-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-sec { border-color: var(--subtext); color: var(--text); }
+        .sw-box { position: relative; width: 34px; height: 18px; }
+        .sw-box input { opacity: 0; width: 0; height: 0; }
+        .sld { position: absolute; inset: 0; background: var(--border); cursor: pointer; }
+        .sld:before { position: absolute; content: ""; height: 10px; width: 10px; left: 3px; bottom: 3px; background: var(--subtext); transition: 0.2s; }
+        input:checked + .sld:before { background: var(--accent); transform: translateX(16px); }
+    </style>
 </head>
 <body>
-
-  <div class="card">
-    <div style="text-align: center;">
-      <span class="badge" id="accBadge">Akun Clone: Memuat...</span>
+    <div id="eliteNotify"><span class="nt-icon">[!]</span><span id="ntMsg" class="nt-msg"></span></div>
+    <div class="app-frame" id="appFrame">
+        <div class="header">
+            <div><h1>BING <span style="font-weight:400">ELITE</span></h1><div class="sub-h" id="modeName">INITIALIZING...</div></div>
+        </div>
+        <div class="content">
+            <div class="card" id="secM">
+                <div class="card-head"><span class="card-n">Engine MSN</span><label class="sw-box"><input type="checkbox" id="onM"><span class="sld"></span></label></div>
+                <div class="grid-layout">
+                    <div class="grid-item grid-full"><span class="label">Read Target</span><input type="number" id="tgtM" value="10"></div>
+                    <div class="grid-item"><span class="label">Min Delay</span><input type="number" id="vMinM" value="8"></div>
+                    <div class="grid-item"><span class="label">Max Delay</span><input type="number" id="vMaxM" value="16"></div>
+                </div>
+                <div class="status-info" id="msgM">Off</div>
+                <div class="counter-box"><div class="val-now" id="doneM">00</div><div class="val-max">/ <span id="totalM">10</span></div></div>
+                <div class="track"><div class="fill" id="fillM"></div></div>
+            </div>
+            <div id="finalNote">ALL MISSIONS COMPLETED</div>
+            <div class="card" id="secB">
+                <div class="card-head"><span class="card-n">Engine BING</span><label class="sw-box"><input type="checkbox" id="onB" checked><span class="sld"></span></label></div>
+                <div class="grid-layout">
+                    <div class="grid-item grid-full"><span class="label">Search Target</span><input type="number" id="tgtB" value="25"></div>
+                    <div class="grid-item"><span class="label">Min Delay</span><input type="number" id="vMinB" value="8"></div>
+                    <div class="grid-item"><span class="label">Max Delay</span><input type="number" id="vMaxB" value="15"></div>
+                </div>
+                <div class="status-info" id="msgB">Standby</div>
+                <div class="counter-box"><div class="val-now" id="doneB">00</div><div class="val-max">/ <span id="totalB">25</span></div></div>
+                <div class="track"><div class="fill" id="fillB"></div></div>
+            </div>
+            <div class="card">
+                <div class="card-head"><span class="card-n">System Activity Log</span></div>
+                <div id="logContainer"><div class="log-entry">> INITIALIZING ENGINE...</div></div>
+                <button class="btn btn-sec" style="padding: 10px; font-size: 9px; margin-top: 5px;" onclick="exportLogToTXT()">DOWNLOAD LOG (.TXT)</button>
+            </div>
+        </div>
+        <div class="dock">
+            <button class="btn btn-exe" id="btnStart" onclick="launch()">Execute Operations</button>
+            <div class="btn-split" id="runningBtns" style="display: none;"><button class="btn" id="btnPause" onclick="togglePause()">Hold</button><button class="btn btn-sec" onclick="resetApp()" id="btnRefresh">Refresh</button></div>
+            <div class="btn-split" id="finishedBtns" style="display: none;"><button class="btn" onclick="resetApp()" id="btnRepeat">Repeat</button><button class="btn btn-sec" onclick="resetApp()" id="btnReset">Reset</button></div>
+        </div>
     </div>
-    <h2>Automation Engine</h2>
-
-    <div class="toggle-group">
-      <span class="toggle-label">🔍 Pencarian Web Bing</span>
-      <label class="switch">
-        <input type="checkbox" id="toggleSearch" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-
-    <div class="toggle-group">
-      <span class="toggle-label">📰 Baca Artikel MSN (10 Link)</span>
-      <label class="switch">
-        <input type="checkbox" id="toggleMSN" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-
-    <div class="status-box" id="statusBox">
-      Status: Siap dijalankan.
-    </div>
-
-    <button id="btnStart" onclick="startAutomation()">Mulai Otomasi</button>
-  </div>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
